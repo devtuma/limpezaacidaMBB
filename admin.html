@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Admin - Sistema de Manutenção</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Botão de Tema -->
+    <button id="themeToggle" class="theme-toggle" aria-label="Alternar tema">
+        🌙
+    </button>
+
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1>🔧 Painel do Administrador</h1>
+                <div class="header-actions">
+                    <span id="userEmail" class="user-email"></span>
+                    <button id="logoutBtn" class="btn btn-secondary">Sair</button>
+                </div>
+            </div>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-view="criar">➕ Criar Atividade</button>
+            <button class="nav-tab" data-view="gerenciar">📋 Gerenciar Atividades</button>
+            <button class="nav-tab" data-view="historico">📊 Histórico</button>
+        </nav>
+
+        <!-- VIEW: Criar Atividade -->
+        <div id="criarView" class="view-content active">
+            <div class="card">
+                <h2>➕ Nova Atividade</h2>
+                <form id="createActivityForm">
+                    <div class="form-group">
+                        <label for="activityName">Nome da Atividade</label>
+                        <input type="text" id="activityName" placeholder="Ex: Manutenção Preventiva Motor 01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="activityDescription">Descrição</label>
+                        <textarea id="activityDescription" rows="3" placeholder="Descreva os objetivos desta manutenção..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Criar Atividade</button>
+                </form>
+            </div>
+
+            <div class="card" id="stepsCard" style="display:none;">
+                <h2>📝 Etapas da Atividade: <span id="currentActivityName"></span></h2>
+
+                <form id="addStepForm">
+                    <div class="form-group">
+                        <label for="stepTitle">Título da Etapa</label>
+                        <input type="text" id="stepTitle" placeholder="Ex: Verificar nível de óleo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="stepDescription">Descrição da Etapa</label>
+                        <textarea id="stepDescription" rows="2" placeholder="Descreva o que deve ser feito..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="stepImage">Imagem de Exemplo (Opcional)</label>
+                        <input type="file" id="stepImage" accept="image/*">
+                        <small>Anexe uma foto mostrando como fazer esta etapa</small>
+                    </div>
+                    <button type="submit" class="btn btn-primary">➕ Adicionar Etapa</button>
+                </form>
+
+                <div id="stepsList" class="steps-list"></div>
+
+                <button id="finishActivityBtn" class="btn btn-success">✅ Finalizar e Publicar Atividade</button>
+            </div>
+        </div>
+
+        <!-- VIEW: Gerenciar Atividades -->
+        <div id="gerenciarView" class="view-content">
+            <div class="card">
+                <h2>📋 Atividades Criadas</h2>
+                <div id="activitiesList" class="activities-list"></div>
+            </div>
+        </div>
+
+        <!-- VIEW: Histórico -->
+        <div id="historicoView" class="view-content">
+            <div class="card">
+                <h2>📊 Histórico de Execuções</h2>
+                <div id="historyList" class="history-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para visualizar detalhes -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="js/config.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

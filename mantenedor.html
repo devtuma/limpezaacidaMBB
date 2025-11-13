@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Mantenedor - Sistema de Manutenção</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Botão de Tema -->
+    <button id="themeToggle" class="theme-toggle" aria-label="Alternar tema">
+        🌙
+    </button>
+
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1>🔧 Painel do Mantenedor</h1>
+                <div class="header-actions">
+                    <span id="userEmail" class="user-email"></span>
+                    <button id="logoutBtn" class="btn btn-secondary">Sair</button>
+                </div>
+            </div>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-view="atividades">📋 Atividades</button>
+            <button class="nav-tab" data-view="executar">▶️ Executar</button>
+            <button class="nav-tab" data-view="concluidas">✅ Concluídas</button>
+        </nav>
+
+        <!-- VIEW: Lista de Atividades -->
+        <div id="atividadesView" class="view-content active">
+            <div class="card">
+                <h2>📋 Atividades Disponíveis</h2>
+                <div id="activitiesList" class="activities-list"></div>
+            </div>
+        </div>
+
+        <!-- VIEW: Executar Atividade -->
+        <div id="executarView" class="view-content">
+            <div class="card">
+                <div class="execution-header">
+                    <button id="backToListBtn" class="btn btn-secondary">← Voltar</button>
+                    <h2 id="executionTitle"></h2>
+                </div>
+
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+                <p class="progress-text"><span id="completedSteps">0</span> de <span id="totalSteps">0</span> etapas concluídas</p>
+
+                <div id="stepsList" class="execution-steps"></div>
+
+                <button id="finishExecutionBtn" class="btn btn-success" style="display:none;">✅ Concluir Atividade</button>
+            </div>
+        </div>
+
+        <!-- VIEW: Concluídas -->
+        <div id="concluidasView" class="view-content">
+            <div class="card">
+                <h2>✅ Atividades Concluídas</h2>
+                <div id="completedList" class="history-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para executar etapa -->
+    <div id="stepModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div id="stepModalBody"></div>
+        </div>
+    </div>
+
+    <!-- Modal para câmera -->
+    <div id="cameraModal" class="modal">
+        <div class="modal-content camera-modal">
+            <span class="modal-close">&times;</span>
+            <h3>📷 Capturar Imagem</h3>
+            <video id="cameraVideo" autoplay playsinline></video>
+            <canvas id="cameraCanvas" style="display:none;"></canvas>
+            <div class="camera-controls">
+                <button id="captureBtn" class="btn btn-primary">📸 Capturar</button>
+                <button id="cancelCameraBtn" class="btn btn-secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="js/config.js"></script>
+    <script src="js/mantenedor.js"></script>
+</body>
+</html>

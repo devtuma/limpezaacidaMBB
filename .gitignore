@@ -1,0 +1,26 @@
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Temporários
+*.tmp
+*.temp
+
+# Ambiente
+.env
+.env.local
+
+# Build (se adicionar build posteriormente)
+dist/
+build/
